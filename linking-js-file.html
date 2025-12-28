@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Defer vs Async Test</title>
+
+  <!-- Async Script -->
+  <script src="defer-async-test/async.js" async></script>
+
+  <!-- Defer Script -->
+  <script src="defer-async-test/defer.js" defer></script>
+
+</head>
+<body>
+
+  <h1>Testing defer and async</h1>
+  <p>Open browser console to see the difference</p>
+
+
+  <h2>Key Differences Table (for quick recall)
+    Feature   	  async	                       defer
+    Download	    Parallel	                   Parallel
+    Execution	    Immediately after download	 After HTML parsing
+    Order	        Not guaranteed	             Preserved
+    DOM Ready?	  Might not be	               Yes
+    Typical Use	  Analytics, Ads	             DOM manipulation, main scripts</h2>
+
+    <h3>
+      (async = immediate, defer = after HTML).
+    </h3>
+
+    <p>
+      real-world example:
+      “I use async for Google Analytics because it doesn’t depend on DOM, and defer for my main app.js which manipulates page elements.”
+    </p>
+
+
+    Not guaranteed (for async) -- So the order of execution is not guaranteed.
+    Preserved (for defer) -- means load js file in “Preserved” = **जैसा लिखा है वैसा ही रखा गया / क्रम बनाए रखा गया।”
+
+    Async → Not guaranteed: People start their tasks as soon as they’re ready, some may finish first even if they started later.
+    Defer → Preserved: People wait for the signal, then start in the exact order they were told.
+</body>
+</html>
